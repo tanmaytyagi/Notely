@@ -70,16 +70,26 @@ body {
   border: 1px solid #cbd5e1;
   border-radius: 10px;
   padding: 10px;
-  min-height: 80px;
   font-size: 14px;
-  resize: vertical;
   background: #f8fafc;
   color: #0f172a;
+  font-family: inherit;
 }
 
 .input:focus {
   outline: 2px solid #0ea5e9;
   border-color: transparent;
+}
+
+.title-input {
+  margin-bottom: 10px;
+  min-height: auto;
+  height: 40px;
+}
+
+.text-input {
+  min-height: 80px;
+  resize: vertical;
 }
 
 .button {
@@ -89,6 +99,7 @@ body {
   padding: 10px 12px;
   font-weight: 600;
   transition: transform 120ms ease, box-shadow 120ms ease;
+  font-size: 14px;
 }
 
 .button:disabled {
@@ -102,10 +113,17 @@ body {
   box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
 }
 
-.button.ghost {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  color: #0f172a;
+.button.delete-btn {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.button.delete-btn:hover {
+  background: #fecaca;
+  transform: translateY(-1px);
 }
 
 .button:not(:disabled):hover {
@@ -118,50 +136,83 @@ body {
   font-size: 13px;
 }
 
-.notes {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-
-.note-list {
+.view-toggle {
   display: flex;
-  flex-direction: column;
   gap: 8px;
-  max-height: 180px;
-  overflow: auto;
-  padding-right: 4px;
 }
 
-.note-item {
-  width: 100%;
+.seg-btn {
+  flex: 1;
   border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 10px;
-  text-align: left;
   background: #f8fafc;
-  color: inherit;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-weight: 600;
   cursor: pointer;
-  transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
 }
 
-.note-item.active {
-  border-color: #0ea5e9;
+.seg-btn.active {
   background: #e0f2fe;
+  border-color: #0ea5e9;
   transform: translateY(-1px);
 }
 
-.note-preview {
-  font-weight: 600;
-  margin-bottom: 4px;
+/* Past Notes Section */
+.past-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
 }
 
-.note-meta {
-  color: #94a3b8;
-  font-size: 12px;
+.past-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
-.note-detail {
+.past-note-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  transition: background 120ms ease;
+  width: 100%;
+  cursor: pointer;
+}
+
+.past-note-item.active {
+  border-color: #0ea5e9;
+  background: #e0f2fe;
+}
+
+.past-note-item:hover {
+  background: #f1f5f9;
+}
+
+.past-note-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #0f172a;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 8px;
+}
+
+.past-note-detail {
   border: 1px solid #e2e8f0;
   border-radius: 10px;
   padding: 10px;
@@ -175,10 +226,62 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
+}
+
+.note-preview {
+  font-weight: 600;
+  margin: 0;
+}
+
+.note-meta {
+  color: #94a3b8;
+  font-size: 12px;
 }
 
 .note-body {
   white-space: pre-wrap;
   line-height: 1.5;
+  color: #0f172a;
+}
+
+/* New Note Section */
+.new-note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.save-button-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.saved-animation {
+  color: #10b981;
+  font-weight: 600;
+  font-size: 14px;
+  animation: fadeInOut 2s ease-in-out;
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
 }
 
