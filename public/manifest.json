@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Notely",
+  "version": "0.1.0",
+  "description": "Minimal notes popup and quick text summaries.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Notely"
+  },
+  "permissions": ["storage", "activeTab", "commands"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "commands": {
+    "summarize-selection": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S",
+        "mac": "Command+Shift+S"
+      },
+      "description": "Summarize selected text"
+    }
+  }
+}
+
